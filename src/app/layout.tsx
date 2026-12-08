@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "ECAM CI/CD Demo — TaskBoard AAAAAAAAAAA",
+  title: "ECAM CI/CD Demo — TaskBoard",
   description: "Next.js + PostgreSQL + Drizzle ORM + Docker + GitHub Actions",
 };
 

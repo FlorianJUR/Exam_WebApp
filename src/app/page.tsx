@@ -12,10 +12,7 @@ export default async function HomePage() {
 
   try {
     const db = getDb();
-    const rows = await db
-      .select()
-      .from(tasks)
-      .orderBy(desc(tasks.createdAt));
+    const rows = await db.select().from(tasks).orderBy(desc(tasks.createdAt));
 
     initialTasks = rows.map((row) => ({
       id: row.id,
@@ -31,9 +28,10 @@ export default async function HomePage() {
   return (
     <main className="container">
       <header className="header">
-        <h1>ECAM CI/CD Demo — TaskBoard</h1>
+        <h1>ECAM CI/CD Demo — TaskBoard AAAAAAAAAAA</h1>
         <p className="subtitle">
-          Next.js App Router + PostgreSQL 16 + Drizzle ORM + Docker + GitHub Actions
+          Next.js App Router + PostgreSQL 16 + Drizzle ORM + Docker + GitHub
+          Actions
         </p>
         <div className="badges">
           <span className="badge badge-accent">
@@ -50,8 +48,8 @@ export default async function HomePage() {
       <TaskBoard initialTasks={initialTasks} />
 
       <footer className="footer">
-        Endpoint de santé : <code>GET /api/health</code> — Stockage persistant via
-        volume Docker <code>pgdata</code>
+        Endpoint de santé : <code>GET /api/health</code> — Stockage persistant
+        via volume Docker <code>pgdata</code>
       </footer>
     </main>
   );
