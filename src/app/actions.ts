@@ -20,7 +20,7 @@ export async function addAction(formData: FormData) {
 }
 
 export async function updateAction(formData: FormData) {
-  // 1. Récupérer les nouvelles valeurs tapées dans le formulaire
+  //Récupérer les nouvelles valeurs tapées dans le formulaire
   const id = Number(formData.get("id"));
   const title = String(formData.get("title"));
   const description = String(formData.get("description"));
@@ -31,7 +31,6 @@ export async function updateAction(formData: FormData) {
     .set({ title, description, price })
     .where(eq(pgtable.id, id));
 
-  // 3. Recalculer la liste, puis retourner sur la page d'accueil
   revalidatePath("/");
   redirect("/");
 }

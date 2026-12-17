@@ -1,22 +1,19 @@
-// La liste des livres. Elle ne lit pas la base elle-même :
-// la page lui donne les livres dans la "prop" books.
 import { deleteAction } from "@/app/actions";
 import type { Table } from "@/db/schema";
 import Link from "next/link";
 
 export function List({ pgtable }: { pgtable: Table[] }) {
-  // Si la base est vide, on affiche un message au lieu d'une liste vide
   if (pgtable.length === 0) {
     return <p className="empty">Aucun livre pour le moment.</p>;
   }
-  // <Link href={`/edit?id=${table.id}`} dans le dossier app/edit/page.tsx
+
   return (
     <ul className="table-list">
       {pgtable.map((table) => (
         <li key={table.id} className="table-item">
           <div>
             <span>
-              <strong>{table.title}</strong> Prix: {table.price}
+              <strong>{table.title}</strong> Prix: {table.price}€
               <p>{table.description}</p>
             </span>
             <p className="added-on">

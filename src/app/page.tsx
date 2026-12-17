@@ -9,11 +9,7 @@ import { addAction } from "./actions";
 // (dans GitHub / Docker, où la base n'existe pas) et le build plante.
 export const dynamic = "force-dynamic";
 
-// "async" : cette page est un Server Component, elle peut donc attendre
-// la base de données directement avec "await" (pas besoin de useEffect)
 export default async function HomePage() {
-  // Équivalent SQL : SELECT * FROM books ORDER BY id DESC
-  // desc = du plus récent (id le plus grand) au plus ancien.
   const allTableElem = await getDb()
     .select()
     .from(pgtable)
