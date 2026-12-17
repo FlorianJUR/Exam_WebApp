@@ -12,7 +12,7 @@ export async function addAction(formData: FormData) {
   // 1. Récupérer ce que l'utilisateur a écrit
   const title = String(formData.get("title"));
   const description = String(formData.get("description"));
-  const price = String(formData.get("date"));
+  const price = String(formData.get("price"));
 
   // 2. Écrire dans la db
   await getDb().insert(pgtable).values({ title, description, price });
@@ -24,7 +24,7 @@ export async function updateAction(formData: FormData) {
   const id = Number(formData.get("id"));
   const title = String(formData.get("title"));
   const description = String(formData.get("description"));
-  const price = String(formData.get("date"));
+  const price = String(formData.get("price"));
 
   await getDb()
     .update(pgtable)
