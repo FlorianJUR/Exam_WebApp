@@ -32,7 +32,7 @@ export function Form({ action, buttonLabel, item }: FormProps) {
       />
 
       <input
-        name="prix"
+        name="price"
         placeholder="Prix (€)"
         required
         defaultValue={item?.price}
