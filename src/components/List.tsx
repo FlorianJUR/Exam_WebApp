@@ -17,7 +17,7 @@ export function List({ pgtable }: { pgtable: Table[] }) {
           <div>
             <span>
               <strong>{table.title}</strong> de {table.description} fait le
-              {table.date}
+              {table.price}
             </span>
             <p className="added-on">
               Ajouté le{" "}
