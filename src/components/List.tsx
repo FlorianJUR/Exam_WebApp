@@ -31,7 +31,10 @@ export function List({ pgtable }: { pgtable: Table[] }) {
             </p>
           </div>
           <div className="table-actions">
-            <Link href={`/edit/${table.id}`} className="btn btn-secondary">
+            <Link
+              href={`/listings/${table.id}/edit`}
+              className="btn btn-secondary"
+            >
               Modifier
             </Link>
 
