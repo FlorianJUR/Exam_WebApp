@@ -11,11 +11,11 @@ import { redirect } from "next/navigation";
 export async function addAction(formData: FormData) {
   // 1. Récupérer ce que l'utilisateur a écrit
   const title = String(formData.get("title"));
-  const author = String(formData.get("author"));
+  const description = String(formData.get("description"));
   const date = String(formData.get("date"));
 
   // 2. Écrire dans la db
-  await getDb().insert(pgtable).values({ title, author, date });
+  await getDb().insert(pgtable).values({ title, description, date });
   revalidatePath("/");
 }
 
@@ -23,12 +23,12 @@ export async function updateAction(formData: FormData) {
   // 1. Récupérer les nouvelles valeurs tapées dans le formulaire
   const id = Number(formData.get("id"));
   const title = String(formData.get("title"));
-  const author = String(formData.get("author"));
+  const description = String(formData.get("description"));
   const date = String(formData.get("date"));
 
   await getDb()
     .update(pgtable)
-    .set({ title, author, date })
+    .set({ title, description, date })
     .where(eq(pgtable.id, id));
 
   // 3. Recalculer la liste, puis retourner sur la page d'accueil

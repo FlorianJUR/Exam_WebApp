@@ -16,7 +16,7 @@ export function List({ pgtable }: { pgtable: Table[] }) {
         <li key={table.id} className="table-item">
           <div>
             <span>
-              <strong>{table.title}</strong> de {table.author} fait le
+              <strong>{table.title}</strong> de {table.description} fait le
               {table.date}
             </span>
             <p className="added-on">

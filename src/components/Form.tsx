@@ -24,10 +24,10 @@ export function Form({ action, buttonLabel, item }: FormProps) {
       />
 
       <input
-        name="author"
-        placeholder="Auteur"
+        name="description"
+        placeholder="Description"
         required
-        defaultValue={item?.author}
+        defaultValue={item?.description}
         className="input"
       />
 

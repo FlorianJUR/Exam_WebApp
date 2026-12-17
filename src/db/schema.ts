@@ -15,7 +15,7 @@ export const pgtable = pgTable("db_annonces", {
   title: varchar("title", { length: 255 }).notNull(),
 
   // Auteur du livre. Obligatoire aussi.
-  author: varchar("author", { length: 255 }).notNull(),
+  description: varchar("description", { length: 255 }).notNull(),
   date: varchar("date", { length: 255 }),
   createdAt: timestamp("created_at", { withTimezone: true })
     .defaultNow()
